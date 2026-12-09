@@ -1,0 +1,79 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #6AECE1;
+  padding: 20px;
+}
+
+.login-form {
+  width: 400px;
+  max-width: 100%;
+  padding: 35px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+}
+
+.login-form h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #222;
+}
+
+.login-form h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+}
+
+.login-form input:focus {
+  border-color: #F69D39;
+}
+
+.login-form button {
+  width: 100%;
+  padding: 13px;
+  background-color: #f9744c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-form button:hover {
+  background-color: #FF5722;
+}
+
+.login-form p {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 20px;
+  color: #777;
+}
+
+.login-form span {
+  color: #FF5722;
+  cursor: pointer;
+  font-weight: 600;
+}
