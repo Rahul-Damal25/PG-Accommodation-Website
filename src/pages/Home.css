@@ -298,3 +298,89 @@
         font-size: 22px;
     }
 }
+
+/* Quick Actions Section */
+
+.actions {
+    background: #ffffff;
+    margin: 25px 20px;
+    padding: 25px;
+    border: 1px solid #e2e4ed;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.actions h2 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 25px;
+}
+
+/* Three Boxes */
+
+.action-boxes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Common Card Styling */
+
+.action-card {
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.action-card svg {
+    font-size: 45px;
+}
+
+.action-card span {
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+}
+
+/* Add Tenant */
+
+.add-tenant {
+    background: #e5fbed;
+    color: #08b83e;
+}
+
+/* Record Payment */
+
+.record-payment {
+    background: #fff2e6;
+    color: #f08000;
+}
+
+/* Generate Report */
+
+.generate-report {
+    background: #e8f1fc;
+    color: #0879ff;
+}
+
+/* Hover Effect */
+
+.action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .action-boxes {
+        grid-template-columns: 1fr;
+    }
+}

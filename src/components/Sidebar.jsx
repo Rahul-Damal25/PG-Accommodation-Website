@@ -35,7 +35,7 @@ function Sidebar(){
              <div className="sidebar-menu">
 
                 <NavLink >Home</NavLink>
-                <NavLink >Rooms </NavLink>
+                
                 <NavLink >Tenants</NavLink>
                  <NavLink>Features</NavLink>
                 <NavLink > Payment</NavLink>

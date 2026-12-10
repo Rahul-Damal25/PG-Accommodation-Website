@@ -3,10 +3,19 @@ import { FiBell, FiChevronDown } from "react-icons/fi";
 import { FaBed, FaRupeeSign } from "react-icons/fa";
 import { BsFillPeopleFill } from "react-icons/bs";
 import { FiCalendar } from "react-icons/fi";
+import { useState } from 'react';
+import Button from 'react-bootstrap/Button';
+import Modal from 'react-bootstrap/Modal';
+import { FiUserPlus, FiCreditCard, FiFileText } from "react-icons/fi";
+
 
 import "./Home.css";
 
 function Home() {
+   const [show, setShow] = useState(false);
+
+  const handleClose = () => setShow(false);
+  const handleShow = () => setShow(true);
   return (
     <>
       <section className="home-container">
@@ -88,7 +97,42 @@ function Home() {
             </div>
           </div>
         </section>
+
+        <section className="actions">
+
+  <h2>Quick Actions</h2>
+
+  <div className="action-boxes">
+
+    <div className="action-card add-tenant" onClick={handleShow}>
+      <FiUserPlus />
+      <span>Add Tenant</span>
+    </div>
+
+    <div className="action-card record-payment">
+      <FiCreditCard />
+      <span>Record Payment</span>
+    </div>
+
+    <div className="action-card generate-report">
+      <FiFileText />
+      <span>Generate Report</span>
+    </div>
+
+  </div>
+
+</section>
+
+
       </section>
+
+        <Modal show={show} onHide={handleClose}>
+        <Modal.Header closeButton>
+          <Modal.Title>Modal heading</Modal.Title>
+        </Modal.Header>
+        <Modal.Body></Modal.Body>
+     
+      </Modal>
     </>
   );
 }
