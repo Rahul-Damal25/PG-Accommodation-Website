@@ -1,0 +1,300 @@
+.home-container {
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    background-color: #f5f6fa;
+}
+
+
+.home-container .navbar {
+    width: 100%;
+    min-height: 65px;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 25px;
+    gap: 20px;
+    box-sizing: border-box;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar-left h2 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 600;
+    color: #181c30;
+}
+
+.menu-icon {
+    font-size: 25px;
+    color: #181c30;
+    cursor: pointer;
+}
+
+
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+
+
+
+
+.navbar .search-box input::placeholder {
+    color: #777b91;
+}
+
+
+
+.notification {
+    position: relative;
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    color: #181c30;
+    cursor: pointer;
+}
+
+.notification-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    height: 10px;
+    width: 10px;
+    background-color: #ef4444;
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+
+
+.admin-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    color: #181c30;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.admin-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #e9e2ff;
+    color: #6738df;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+
+
+@media (max-width: 768px) {
+    .navbar .search-box {
+        display: none;
+    }
+
+    .navbar-right {
+        gap: 15px;
+    }
+
+    .home-container .navbar {
+        padding: 12px 15px;
+    }
+
+    .navbar-left h2 {
+        font-size: 18px;
+    }
+}
+
+
+/* Welcome Section */
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 25px 20px;
+}
+
+.welcome-text h2 {
+    font-size: 27px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 7px;
+}
+
+.welcome-text p {
+    font-size: 15px;
+    color: #626780;
+    margin: 0;
+}
+
+/* Date Box */
+
+.date-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #f9faff;
+    border: 1px solid #d5d9e8;
+    border-radius: 10px;
+    color: #343b53;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.date-box svg {
+    font-size: 18px;
+}
+
+/* Dashboard Cards Container */
+
+.boxes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    padding: 0 20px;
+}
+
+/* Common Card Design */
+
+.dashboard-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 16px;
+    min-height: 110px;
+    border: 1px solid transparent;
+    border-radius: 15px;
+    box-sizing: border-box;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.09);
+}
+
+/* Card Icons */
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+/* Card Text */
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.card-info span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #242838;
+}
+
+.card-info h2 {
+    font-size: clamp(20px, 1.8vw, 28px);
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+/* Total Rooms - Purple */
+
+.total-rooms {
+    background: linear-gradient(135deg, #faf8ff, #f3effc);
+    border-color: #e5dcfa;
+}
+
+.total-rooms .card-icon {
+    background: #e5dcff;
+    color: #6334ce;
+}
+
+/* Occupied Rooms - Green */
+
+.occupied-rooms {
+    background: linear-gradient(135deg, #f5fff9, #e8faf0);
+    border-color: #d5f1e1;
+}
+
+.occupied-rooms .card-icon {
+    background: #c9f7db;
+    color: #079447;
+}
+
+/* Available Rooms - Blue */
+
+.available-rooms {
+    background: linear-gradient(135deg, #f5f9ff, #e7effc);
+    border-color: #d4e2fa;
+}
+
+.available-rooms .card-icon {
+    background: #d5e4ff;
+    color: #2455a6;
+}
+
+/* Monthly Revenue - Orange */
+
+.monthly-revenue {
+    background: linear-gradient(135deg, #fffaf6, #fff0e7);
+    border-color: #f8e4d8;
+}
+
+.monthly-revenue .card-icon {
+    background: #ffe3cd;
+    color: #ce803d;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1200px) {
+    .boxes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .boxes {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-text h2 {
+        font-size: 22px;
+    }
+}
