@@ -384,3 +384,163 @@
         grid-template-columns: 1fr;
     }
 }
+
+
+/* Model Css */
+
+/* Modal Design */
+
+.tenant-modal .modal-content {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+}
+
+.tenant-modal .modal-header {
+    background: #f0ebff;
+    padding: 20px 25px;
+    border-bottom: 1px solid #e3dcf8;
+}
+
+.tenant-modal .modal-title {
+    font-size: 23px;
+    font-weight: 700;
+    color: #181c30;
+}
+
+.tenant-modal .modal-body {
+    padding: 25px;
+    background: #ffffff;
+}
+
+/* Section Heading */
+
+.tenant-form h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #181c30;
+    margin: 20px 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tenant-form h3:first-child {
+    margin-top: 0;
+}
+
+/* Photo Upload */
+
+.photo-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.photo-circle {
+    width: 85px;
+    height: 85px;
+    border: 2px dashed #cfc4f5;
+    border-radius: 50%;
+    background: #f8f5ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.photo-circle svg {
+    font-size: 28px;
+    color: #7045e5;
+}
+
+.photo-circle:hover {
+    background: #e9e2ff;
+}
+
+.photo-upload p {
+    font-size: 13px;
+    color: #777b91;
+    margin-top: 10px;
+}
+
+/* Form Labels */
+
+.tenant-form .form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #34384c;
+    margin-bottom: 8px;
+}
+
+/* Input and Select Fields */
+
+.tenant-form .form-control,
+.tenant-form .form-select {
+    padding: 12px 14px;
+    border: 1px solid #dcdfea;
+    border-radius: 8px;
+    background-color: #f8f9fc;
+    color: #181c30;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.tenant-form .form-control:focus,
+.tenant-form .form-select:focus {
+    border-color: #7045e5;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(112, 69, 229, 0.12);
+}
+
+.tenant-form .form-control::placeholder {
+    color: #9296a8;
+}
+
+.tenant-form textarea {
+    resize: vertical;
+}
+
+/* Form Buttons */
+
+.tenant-form .form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* Cancel Button */
+
+.tenant-form .cancel-btn {
+    background: #ffffff;
+    color: #555b70;
+    border: 1px solid #dcdfea;
+    border-radius: 8px;
+    padding: 10px 24px;
+}
+
+.tenant-form .cancel-btn:hover {
+    background: #f0f1f5;
+    color: #181c30;
+    border-color: #dcdfea;
+}
+
+/* Submit Button */
+
+.tenant-form .submit-btn {
+    background: linear-gradient(90deg, #6339df, #8055e8);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-weight: 600;
+}
+
+.tenant-form .submit-btn:hover {
+    background: #5d32d2;
+}
