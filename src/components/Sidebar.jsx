@@ -27,9 +27,9 @@ function Sidebar() {
         </div>
 
         <div className="sidebar-menu">
-          <NavLink>Home</NavLink>
+          <NavLink to={"home"}>Home</NavLink>
 
-          <NavLink>Tenants</NavLink>
+          <NavLink to={"/tenents"}>Tenants</NavLink>
           <NavLink>Features</NavLink>
           <NavLink> Payment</NavLink>
 

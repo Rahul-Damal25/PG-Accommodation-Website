@@ -5,6 +5,7 @@ import Sign from "./pages/SignIn";
 import { myContext } from "../Store/Store";
 import { Navigate, Route, Routes } from "react-router-dom";
 import Home from "./pages/Home";
+import Tenents from "./pages/Tenents";
 
 function App() {
   const { login } = useContext(myContext);
@@ -16,6 +17,10 @@ function App() {
 
         <Route path="/" element={login ? <Dashboard /> : <Navigate to="/" />}>
           <Route path="home" element={<Home />} />
+           
+           <Route path="/tenents" element= {<Tenents/>}/>
+
+
         </Route>
       </Routes>
     </>

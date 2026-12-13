@@ -3,17 +3,56 @@ import { FiBell, FiChevronDown } from "react-icons/fi";
 import { FaBed, FaRupeeSign } from "react-icons/fa";
 import { BsFillPeopleFill } from "react-icons/bs";
 import { FiCalendar } from "react-icons/fi";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
 import { FiUserPlus, FiCreditCard, FiFileText } from "react-icons/fi";
 import { FiCamera } from "react-icons/fi";
 import Form from "react-bootstrap/Form";
-
 import "./Home.css";
 import { Col, Row } from "react-bootstrap";
+import { myContext } from "../../Store/Store";
 
 function Home() {
+
+const {addTenents} = useContext(myContext)
+
+const initialData = {
+   image: "",
+  name: "",
+  email: "",
+  phone: "",
+  gender: "",
+  occupation: "",
+  address: "",
+  emergencyContact: "",
+   joiningDate: "",
+  monthlyRent: "",
+  securityDeposit: "",
+  status: "Active"
+}
+
+const [formData,setFormData] = useState(initialData)
+
+function handleChange(e){
+  const [name,value] = e.target;
+
+  setFormData({
+    ...formData,[name] : value
+  })
+}
+
+
+async   function handleSubmit(e){
+e.preventDefault()
+
+const success = await addTenents({
+  ...formData,
+  monthlyRent : Number(formData.monthlyRent),
+  securityDeposit : Number(formData.securityDeposit)
+});
+}
+
   const [show, setShow] = useState(false);
 
   const handleClose = () => setShow(false);
@@ -138,7 +177,7 @@ function Home() {
 
     <Form className="tenant-form">
 
-      {/* Personal Information */}
+      
 
       <h3>Personal Information</h3>
 
@@ -245,39 +284,8 @@ function Home() {
         />
       </Form.Group>
 
-      {/* Room Details */}
+    
 
-      <h3>Room Details</h3>
-
-      <Row>
-        <Col md={6}>
-          <Form.Group className="mb-3">
-            <Form.Label>Room Number</Form.Label>
-
-            <Form.Select name="roomNumber" required>
-              <option value="">Select Room</option>
-              <option value="101">Room 101</option>
-              <option value="102">Room 102</option>
-              <option value="103">Room 103</option>
-            </Form.Select>
-
-          </Form.Group>
-        </Col>
-
-        <Col md={6}>
-          <Form.Group className="mb-3">
-            <Form.Label>Bed Number</Form.Label>
-
-            <Form.Select name="bedNumber" required>
-              <option value="">Select Bed</option>
-              <option value="1">Bed 1</option>
-              <option value="2">Bed 2</option>
-              <option value="3">Bed 3</option>
-            </Form.Select>
-
-          </Form.Group>
-        </Col>
-      </Row>
 
       <Row>
         <Col md={6}>
@@ -305,7 +313,7 @@ function Home() {
         </Col>
       </Row>
 
-      {/* Payment Details */}
+     
 
       <h3>Payment Details</h3>
 

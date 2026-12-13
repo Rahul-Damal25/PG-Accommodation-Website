@@ -125,7 +125,6 @@
 }
 
 
-/* Welcome Section */
 
 .welcome {
     display: flex;
@@ -168,7 +167,6 @@
     font-size: 18px;
 }
 
-/* Dashboard Cards Container */
 
 .boxes {
     display: grid;
@@ -177,7 +175,6 @@
     padding: 0 20px;
 }
 
-/* Common Card Design */
 
 .dashboard-card {
     display: flex;
@@ -198,7 +195,7 @@
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.09);
 }
 
-/* Card Icons */
+
 
 .card-icon {
     width: 60px;
@@ -211,7 +208,7 @@
     flex-shrink: 0;
 }
 
-/* Card Text */
+
 
 .card-info {
     display: flex;
@@ -233,7 +230,7 @@
     margin: 0;
 }
 
-/* Total Rooms - Purple */
+
 
 .total-rooms {
     background: linear-gradient(135deg, #faf8ff, #f3effc);
@@ -245,7 +242,7 @@
     color: #6334ce;
 }
 
-/* Occupied Rooms - Green */
+
 
 .occupied-rooms {
     background: linear-gradient(135deg, #f5fff9, #e8faf0);
@@ -257,7 +254,7 @@
     color: #079447;
 }
 
-/* Available Rooms - Blue */
+
 
 .available-rooms {
     background: linear-gradient(135deg, #f5f9ff, #e7effc);
@@ -269,7 +266,7 @@
     color: #2455a6;
 }
 
-/* Monthly Revenue - Orange */
+
 
 .monthly-revenue {
     background: linear-gradient(135deg, #fffaf6, #fff0e7);
@@ -281,7 +278,6 @@
     color: #ce803d;
 }
 
-/* Responsive Design */
 
 @media (max-width: 1200px) {
     .boxes {
@@ -299,7 +295,7 @@
     }
 }
 
-/* Quick Actions Section */
+
 
 .actions {
     background: #ffffff;
@@ -317,7 +313,7 @@
     margin: 0 0 25px;
 }
 
-/* Three Boxes */
+
 
 .action-boxes {
     display: grid;
@@ -325,7 +321,7 @@
     gap: 20px;
 }
 
-/* Common Card Styling */
+
 
 .action-card {
     min-height: 140px;
@@ -349,35 +345,33 @@
     color: #111827;
 }
 
-/* Add Tenant */
 
 .add-tenant {
     background: #e5fbed;
     color: #08b83e;
 }
 
-/* Record Payment */
+
 
 .record-payment {
     background: #fff2e6;
     color: #f08000;
 }
 
-/* Generate Report */
+
 
 .generate-report {
     background: #e8f1fc;
     color: #0879ff;
 }
 
-/* Hover Effect */
 
 .action-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
 }
 
-/* Responsive Design */
+
 
 @media (max-width: 768px) {
     .action-boxes {
@@ -386,14 +380,13 @@
 }
 
 
-/* Model Css */
 
-/* Modal Design */
 
 .tenant-modal .modal-content {
     border: none;
     border-radius: 16px;
     overflow: hidden;
+    
     box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
 }
 
@@ -414,7 +407,7 @@
     background: #ffffff;
 }
 
-/* Section Heading */
+
 
 .tenant-form h3 {
     font-size: 18px;
@@ -429,7 +422,7 @@
     margin-top: 0;
 }
 
-/* Photo Upload */
+
 
 .photo-upload {
     display: flex;
@@ -466,7 +459,7 @@
     margin-top: 10px;
 }
 
-/* Form Labels */
+
 
 .tenant-form .form-label {
     font-size: 14px;
@@ -475,7 +468,7 @@
     margin-bottom: 8px;
 }
 
-/* Input and Select Fields */
+
 
 .tenant-form .form-control,
 .tenant-form .form-select {
@@ -503,7 +496,7 @@
     resize: vertical;
 }
 
-/* Form Buttons */
+
 
 .tenant-form .form-buttons {
     display: flex;
@@ -514,7 +507,7 @@
     border-top: 1px solid #e5e7eb;
 }
 
-/* Cancel Button */
+
 
 .tenant-form .cancel-btn {
     background: #ffffff;
@@ -530,7 +523,7 @@
     border-color: #dcdfea;
 }
 
-/* Submit Button */
+
 
 .tenant-form .submit-btn {
     background: linear-gradient(90deg, #6339df, #8055e8);

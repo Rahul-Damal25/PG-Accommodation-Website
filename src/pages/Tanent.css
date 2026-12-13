@@ -1,0 +1,291 @@
+.navbar {
+  width: 100%;
+  min-height: 65px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 12px;
+
+  gap: 20px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-left h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 600;
+  color: #181c30;
+}
+
+.menu-icon {
+  font-size: 25px;
+  color: #181c30;
+  cursor: pointer;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar .search-box input::placeholder {
+  color: #777b91;
+}
+
+.notification {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-size: 24px;
+  color: #181c30;
+  cursor: pointer;
+}
+
+.notification-dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  height: 10px;
+  width: 10px;
+  background-color: #ef4444;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+
+.admin-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: #181c30;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.admin-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #e9e2ff;
+  color: #6738df;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .navbar .search-box {
+    display: none;
+  }
+
+  .navbar-right {
+    gap: 15px;
+  }
+
+  .home-container .navbar {
+    padding: 12px 15px;
+  }
+
+  .navbar-left h2 {
+    font-size: 18px;
+  }
+}
+
+.tenants-container {
+    padding: 25px;
+    min-height: 89vh;
+    background: #f5f6fa;
+}
+
+/* Page Heading */
+
+.tenants-heading {
+    margin-bottom: 25px;
+}
+
+.tenants-heading h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #181c30;
+    margin-bottom: 8px;
+}
+
+.tenants-heading p {
+    font-size: 14px;
+    color: #777b91;
+}
+
+/* List Container */
+
+.tenants-list {
+    background: #ffffff;
+    border: 1px solid #e4e6ef;
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+/* List Header */
+
+.tenants-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.tenants-header h2 {
+    font-size: 21px;
+    font-weight: 600;
+    color: #181c30;
+}
+
+.tenants-header p {
+    font-size: 13px;
+    color: #9296a8;
+    margin: 0;
+}
+
+/* Search Box */
+
+.tenant-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid #dcdfea;
+    border-radius: 8px;
+    background: #f8f9fc;
+}
+
+.tenant-search svg {
+    font-size: 18px;
+    color: #9296a8;
+}
+
+.tenant-search input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    width: 180px;
+}
+
+/* Table */
+
+.tenant-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tenant-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.tenant-table thead {
+    background: #f7f7fc;
+}
+
+.tenant-table th {
+    text-align: left;
+    padding: 16px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #777b91;
+}
+
+.tenant-table td {
+    padding: 18px 12px;
+    font-size: 14px;
+    color: #34384c;
+    border-bottom: 1px solid #eceef4;
+}
+
+.tenant-table tbody tr:hover {
+    background: #faf8ff;
+}
+
+/* Tenant Profile */
+
+.tenant-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.tenant-avatar {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    background: #eee7ff;
+    color: #7045e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* Status */
+
+.tenant-status {
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tenant-status.active {
+    background: #e5f8eb;
+    color: #16803c;
+}
+
+.tenant-status.inactive {
+    background: #ffeded;
+    color: #c44444;
+}
+
+/* Footer */
+
+.tenants-footer {
+    padding-top: 20px;
+    font-size: 13px;
+    color: #9296a8;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .tenants-container {
+        padding: 15px;
+    }
+
+    .tenants-list {
+        padding: 15px;
+    }
+
+    .tenant-search {
+        width: 100%;
+    }
+
+    .tenant-search input {
+        width: 100%;
+    }
+}
