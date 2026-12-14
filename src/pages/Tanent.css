@@ -111,7 +111,7 @@
     overflow-x: hidden;
 }
 
-/* Page Heading */
+
 
 .tenants-heading {
     margin-bottom: 25px;
@@ -129,7 +129,6 @@
     color: #777b91;
 }
 
-/* List Container */
 
 .tenants-list {
     background: #ffffff;
@@ -139,7 +138,7 @@
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
 }
 
-/* List Header */
+
 
 .tenants-header {
     display: flex;
@@ -162,7 +161,7 @@
     margin: 0;
 }
 
-/* Search Box */
+
 
 .tenant-search {
     display: flex;
@@ -187,7 +186,7 @@
     width: 180px;
 }
 
-/* Table */
+
 
 .tenant-table-wrapper {
     width: 100%;
@@ -223,7 +222,7 @@
     background: #faf8ff;
 }
 
-/* Tenant Profile */
+
 
 .tenant-profile {
     display: flex;
@@ -245,7 +244,6 @@
     font-weight: 600;
 }
 
-/* Status */
 
 .tenant-status {
     padding: 6px 13px;
@@ -264,7 +262,7 @@
     color: #c44444;
 }
 
-/* Footer */
+
 
 .tenants-footer {
     padding-top: 20px;
@@ -272,7 +270,7 @@
     color: #9296a8;
 }
 
-/* Responsive */
+
 
 @media (max-width: 768px) {
     .tenants-container {
@@ -290,4 +288,54 @@
     .tenant-search input {
         width: 100%;
     }
+}
+
+.tenant-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tenant-actions button {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+
+
+.tenant-actions .edit-btn {
+    background-color: #e8efff;
+    color: #2563eb;
+}
+
+.tenant-actions .edit-btn:hover {
+    background-color: #2563eb;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px #2563eb30;
+}
+
+.tenant-actions .delete-btn {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.tenant-actions .delete-btn:hover {
+    background-color: #dc2626;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px #dc262630;
+}
+
+
+.tenant-actions button:active {
+    transform: scale(0.92);
 }
