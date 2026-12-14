@@ -12,6 +12,7 @@ import Form from "react-bootstrap/Form";
 import "./Home.css";
 import { Col, Row } from "react-bootstrap";
 import { myContext } from "../../Store/Store";
+import { toast } from "react-toastify";
 
 function Home() {
 
@@ -35,7 +36,7 @@ const initialData = {
 const [formData,setFormData] = useState(initialData)
 
 function handleChange(e){
-  const [name,value] = e.target;
+  const {name,value} = e.target;
 
   setFormData({
     ...formData,[name] : value
@@ -51,6 +52,17 @@ const success = await addTenents({
   monthlyRent : Number(formData.monthlyRent),
   securityDeposit : Number(formData.securityDeposit)
 });
+
+if (success){
+  toast.success("Added successfully..")
+
+  setFormData(initialData)
+  handleClose()
+}
+else{
+  toast.error("failed to added...")
+}
+
 }
 
   const [show, setShow] = useState(false);
@@ -175,7 +187,7 @@ const success = await addTenents({
 
   <Modal.Body>
 
-    <Form className="tenant-form">
+    <Form onSubmit={handleSubmit} className="tenant-form">
 
       
 
@@ -198,6 +210,8 @@ const success = await addTenents({
             <Form.Control
               type="text"
               name="name"
+              value={formData.name}
+              onChange={handleChange}
               placeholder="Enter full name"
               required
             />
@@ -210,6 +224,8 @@ const success = await addTenents({
             <Form.Control
               type="tel"
               name="phone"
+              value={formData.phone}
+              onChange={handleChange}
               placeholder="Enter mobile number"
               required
             />
@@ -220,10 +236,12 @@ const success = await addTenents({
       <Row>
         <Col md={6}>
           <Form.Group className="mb-3">
-            <Form.Label>Email Address</Form.Label>
+            <Form.Label>Email</Form.Label>
             <Form.Control
               type="email"
               name="email"
+              value={formData.email}
+              onChange={handleChange}
               placeholder="Enter email"
             />
           </Form.Group>
@@ -235,6 +253,8 @@ const success = await addTenents({
             <Form.Control
               type="tel"
               name="emergencyContact"
+              value={formData.emergencyContact}
+              onChange={handleChange}
               placeholder="Enter emergency number"
               required
             />
@@ -247,7 +267,7 @@ const success = await addTenents({
           <Form.Group className="mb-3">
             <Form.Label>Gender</Form.Label>
 
-            <Form.Select name="gender">
+            <Form.Select name="gender" value={formData.gender} onChange={handleChange}>
               <option value="">Select Gender</option>
               <option value="Male">Male</option>
               <option value="Female">Female</option>
@@ -261,7 +281,7 @@ const success = await addTenents({
           <Form.Group className="mb-3">
             <Form.Label>Occupation</Form.Label>
 
-            <Form.Select name="occupation" required>
+            <Form.Select name="occupation" required value={formData.occupation} onChange={handleChange}>
               <option value="">Select Occupation</option>
               <option value="Student">Student</option>
               <option value="Working">Working Professional</option>
@@ -279,6 +299,8 @@ const success = await addTenents({
           as="textarea"
           rows={3}
           name="address"
+          value={formData.address} 
+          onChange={handleChange}
           placeholder="Enter permanent address"
           required
         />
@@ -295,6 +317,8 @@ const success = await addTenents({
             <Form.Control
               type="date"
               name="joiningDate"
+              value={formData.joiningDate}
+              onChange={handleChange}
               required
             />
           </Form.Group>
@@ -325,6 +349,9 @@ const success = await addTenents({
             <Form.Control
               type="number"
               name="monthlyRent"
+              value={formData.monthlyRent}
+              onChange={handleChange}
+
               placeholder="Enter monthly rent"
               min="0"
               required
@@ -339,6 +366,8 @@ const success = await addTenents({
             <Form.Control
               type="number"
               name="securityDeposit"
+              value={formData.securityDeposit}
+              onChange={handleChange}
               placeholder="Enter deposit amount"
               min="0"
               required

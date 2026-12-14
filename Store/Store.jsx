@@ -20,24 +20,56 @@ export function Provide({ children }) {
     }
   }
 
-  async function addTenents(id){
+  async function addTenents(id) {
     try {
-        await axios.post(API,id)
+      await axios.post(API, id);
 
-        getTenents()
-
+      getTenents();
     } catch (error) {
-        console.log("error in add time")
+      console.log("error in add time");
     }
   }
 
-  useEffect(()=>{
-    getTenents()
-  },[])
+  useEffect(() => {
+    getTenents();
+  }, []);
+
+  async function edit(id, updateData) {
+    try {
+      await axios.put(`${API}/${id}`, updateData);
+
+      getTenents();
+    } catch (error) {
+      console.log("update error");
+      console.log("id", id);
+      console.log("url", `${API}/${id}`);
+    }
+  }
+
+  async function deleteData(id) {
+    try {
+      await axios.delete(`${API}/${id}`);
+      getTenents();
+    } catch (error) {
+      console.log("delete time error");
+    }
+  }
 
   return (
     <>
-      <myContext.Provider value={{ login, setLogin, setAdmin, admin,tenents,getTenents,addTenents }}>
+      <myContext.Provider
+        value={{
+          login,
+          setLogin,
+          setAdmin,
+          admin,
+          tenents,
+          getTenents,
+          addTenents,
+          deleteData,
+          edit,
+        }}
+      >
         {children}
       </myContext.Provider>
     </>

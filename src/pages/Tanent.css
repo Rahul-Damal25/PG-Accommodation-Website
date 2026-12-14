@@ -105,8 +105,10 @@
 
 .tenants-container {
     padding: 25px;
-    min-height: 89vh;
+    height: 89vh;
     background: #f5f6fa;
+    overflow-y: scroll;
+    overflow-x: hidden;
 }
 
 /* Page Heading */

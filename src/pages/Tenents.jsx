@@ -1,21 +1,52 @@
 import "./Tanent.css";
 import { RiMenu4Fill } from "react-icons/ri";
 import { FiBell, FiChevronDown } from "react-icons/fi";
-import { Table } from "react-bootstrap";
+import { Form, Table } from "react-bootstrap";
+import { useContext, useState } from "react";
+import { myContext } from "../../Store/Store";
+import { FiEdit, FiTrash2 } from "react-icons/fi";
+import { toast } from "react-toastify";
+import { Modal } from "react-bootstrap";
+import Button from 'react-bootstrap/Button';
+
 
 function Tenents() {
-  const tenents = [
-    {
-      id: 1,
-      name: "Rahul Patil",
-      email: "rahul@gmail.com",
-      phone: "9876543210",
-      roomNumber: "101",
-      joiningDate: "2026-12-01",
-      monthlyRent: 5000,
-      status: "Active",
-    },
-  ];
+  const { tenents, deleteData, edit } = useContext(myContext);
+ 
+    const [editData,setEditData] = useState({})
+   const [showEdit,setShowEdit] = useState(false)
+
+     const handleClose = () => setShowEdit(false);
+  const handleShow = () => setShowEdit(true);
+
+
+    function handleEdit(item){
+    setEditData(item)
+    setShowEdit(true)
+  }
+
+  function handleChange(e){
+    const {name,value} = e.target;
+
+    setEditData({
+      ...editData,[name] : value
+    })
+  }
+
+  async function handleUpdate(e){
+    e.preventDefault()
+    
+    const success = await edit(editData.id,editData)
+
+    if(success){
+      toast.success("tenent updated successfully")
+      setShowEdit(false)
+    }
+    else{
+      toast.error("failed to update ")
+    }
+  }
+
   return (
     <>
       <div className="navbar">
@@ -65,47 +96,182 @@ function Tenents() {
                   <th>Joining Date</th>
                   <th>Monthely Rate</th>
                   <th>Status</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
 
               <tbody>
-                {tenents.map((item) => {
-                  return (
-                    <tr key={item.id}>
-                      <td>
-                        <div className="tenant-profile">
-                          <div className="tenant-avatar">
-                            {item.name.charAt(0)}
+                {tenents.length === 0 ? (
+                  <tr>
+                    <td colSpan={7} style={{ textAlign: "center" }}>
+                      No tenents Found
+                    </td>
+                  </tr>
+                ) : (
+                  tenents.map((item) => {
+                    return (
+                      <tr key={item.id}>
+                        <td>
+                          <div className="tenant-profile">
+                            <div className="tenant-avatar">
+                              {item.name.charAt(0)}
+                            </div>
+                            <span>{item.name}</span>
                           </div>
-                          <span>{item.name}</span>
-                        </div>
-                      </td>
+                        </td>
 
-                      <td>{item.email}</td>
-                      <td>{item.phone}</td>
-                      <td>{item.roomNumber}</td>
-                      <td>{item.joiningDate}</td>
-                      <td>{item.monthlyRent}</td>
+                        <td>{item.email}</td>
+                        <td>{item.phone}</td>
+                        <td>{item.roomNumber}</td>
+                        <td>{item.joiningDate}</td>
+                        <td>{item.monthlyRent}</td>
 
-                      <td>
-                        <span
-                          className={`tenant-status ${item.status.toLowerCase()}`}
-                        >
-                          {item.status}
-                        </span>
-                      </td>
-                    </tr>
-                  );
-                })}
+                        <td>
+                          <span
+                            className={`tenant-status ${item.status.toLowerCase()}`}
+                          >
+                            {item.status}
+                          </span>
+                        </td>
+                        <td>
+                          <div className="tenant-actions">
+                            <button
+                              className="edit-btn"
+                              onClick={() => handleEdit(item)}
+                            >
+                              <FiEdit />
+                            </button>
+
+                            <button
+                              className="delete-btn"
+                              onClick={() => deleteData(item.id)}
+                            >
+                              <FiTrash2 />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })
+                )}
               </tbody>
             </Table>
           </div>
 
-          <div className="tenants-footer">
-            showing {tenents.length} tenants
-          </div>
+          <div className="tenants-footer">showing {tenents.length} tenants</div>
         </div>
       </div>
+
+
+
+    <Modal
+  show={showEdit}
+  onHide={handleClose}
+  centered
+  size="lg"
+  className="tenant-modal"
+>
+  <Modal.Header closeButton>
+    <Modal.Title>Edit Tenant</Modal.Title>
+  </Modal.Header>
+
+  <Modal.Body>
+    
+    <Form onSubmit={handleUpdate} className="tenant-form">
+
+      <Form.Group className="mb-3">
+        <Form.Label>Full Name</Form.Label>
+        <Form.Control
+          type="text"
+          name="name"
+          value={editData.name ?? ""}
+          onChange={handleChange}
+          required
+        />
+      </Form.Group>
+
+      <Form.Group className="mb-3">
+        <Form.Label>Email</Form.Label>
+        <Form.Control
+          type="email"
+          name="email"
+          value={editData.email ?? ""}
+          onChange={handleChange}
+        />
+      </Form.Group>
+
+      <Form.Group className="mb-3">
+        <Form.Label>Phone Number</Form.Label>
+        <Form.Control
+          type="tel"
+          name="phone"
+          value={editData.phone ?? ""}
+          onChange={handleChange}
+          required
+        />
+      </Form.Group>
+
+      <Form.Group className="mb-3">
+        <Form.Label>Room Number</Form.Label>
+        <Form.Control
+          type="text"
+          name="roomNumber"
+          value={editData.roomNumber ?? ""}
+          onChange={handleChange}
+        />
+      </Form.Group>
+
+      <Form.Group className="mb-3">
+        <Form.Label>Joining Date</Form.Label>
+        <Form.Control
+          type="date"
+          name="joiningDate"
+          value={editData.joiningDate ?? ""}
+          onChange={handleChange}
+        />
+      </Form.Group>
+
+      <Form.Group className="mb-3">
+        <Form.Label>Monthly Rent</Form.Label>
+        <Form.Control
+          type="number"
+          name="monthlyRent"
+          value={editData.monthlyRent ?? ""}
+          onChange={handleChange}
+          min="0"
+          required
+        />
+      </Form.Group>
+
+      <Form.Group className="mb-3">
+        <Form.Label>Status</Form.Label>
+        <Form.Select
+          name="status"
+          value={editData.status ?? "Active"}
+          onChange={handleChange}
+        >
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </Form.Select>
+      </Form.Group>
+
+      <div className="form-buttons">
+        <Button
+          type="button"
+          className="cancel-btn"
+          onClick={handleClose}
+        >
+          Cancel
+        </Button>
+
+        <Button type="submit" className="submit-btn">
+          Update Tenant
+        </Button>
+      </div>
+
+    </Form>
+  </Modal.Body>
+</Modal>
     </>
   );
 }
