@@ -19,6 +19,7 @@ function Tenents() {
      const handleClose = () => setShowEdit(false);
   const handleShow = () => setShowEdit(true);
 
+  const [search,setSearch] = useState("")
 
     function handleEdit(item){
     setEditData(item)
@@ -46,6 +47,15 @@ function Tenents() {
       toast.error("failed to update ")
     }
   }
+
+
+  const filterTenents = tenents.filter((item)=>{
+    return(
+      item.name.toLowerCase().includes(search.toLowerCase()) || 
+      item.email.toLowerCase().includes(search.toLowerCase()) ||
+      item.phone.includes(search)
+    )
+  })
 
   return (
     <>
@@ -81,7 +91,7 @@ function Tenents() {
             </div>
 
             <div className="tenant-search">
-              <input type="text" placeholder="search tenants..." />
+              <input type="text" placeholder="search tenants..." value={search} onChange={(edit)=>setSearch(e.target.value)} />
             </div>
           </div>
 
