@@ -339,3 +339,78 @@
 .tenant-actions button:active {
     transform: scale(0.92);
 }
+
+.tenant-filters {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.status-filter {
+    padding: 10px 15px;
+    min-width: 140px;
+    border: 1px solid #e2e4ed;
+    border-radius: 8px;
+    background-color: #f8f9fc;
+    color: #374151;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.status-filter:hover {
+    border-color: #7045e5;
+}
+
+.status-filter:focus {
+    border-color: #7045e5;
+    box-shadow: 0 0 0 3px rgba(112, 69, 229, 0.1);
+}
+
+.tenants-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 0 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.pagination-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pagination-buttons button {
+    padding: 8px 14px;
+    border: 1px solid #e2e4ed;
+    border-radius: 8px;
+    background: white;
+    color: #374151;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.pagination-buttons button:hover:not(:disabled) {
+    background: #f0ebff;
+    color: #7045e5;
+    border-color: #7045e5;
+}
+
+.pagination-buttons button.active {
+    background: #7045e5;
+    color: white;
+    border-color: #7045e5;
+}
+
+.pagination-buttons button:disabled {
+    background: #f3f4f6;
+    color: #9ca3af;
+    cursor: not-allowed;
+}

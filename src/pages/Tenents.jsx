@@ -7,55 +7,72 @@ import { myContext } from "../../Store/Store";
 import { FiEdit, FiTrash2 } from "react-icons/fi";
 import { toast } from "react-toastify";
 import { Modal } from "react-bootstrap";
-import Button from 'react-bootstrap/Button';
-
+import Button from "react-bootstrap/Button";
 
 function Tenents() {
   const { tenents, deleteData, edit } = useContext(myContext);
- 
-    const [editData,setEditData] = useState({})
-   const [showEdit,setShowEdit] = useState(false)
 
-     const handleClose = () => setShowEdit(false);
+  const [editData, setEditData] = useState({});
+  const [showEdit, setShowEdit] = useState(false);
+
+  const handleClose = () => setShowEdit(false);
   const handleShow = () => setShowEdit(true);
 
-  const [search,setSearch] = useState("")
+  const [search, setSearch] = useState("");
 
-    function handleEdit(item){
-    setEditData(item)
-    setShowEdit(true)
+  const [status, setStatus] = useState("All");
+
+  const [currentpage, setCurrentPage] = useState(1);
+
+  const itemsPerPage = 5;
+
+  function handleEdit(item) {
+    setEditData(item);
+    setShowEdit(true);
   }
 
-  function handleChange(e){
-    const {name,value} = e.target;
+  function handleChange(e) {
+    const { name, value } = e.target;
 
     setEditData({
-      ...editData,[name] : value
-    })
+      ...editData,
+      [name]: value,
+    });
   }
 
-  async function handleUpdate(e){
-    e.preventDefault()
-    
-    const success = await edit(editData.id,editData)
+  async function handleUpdate(e) {
+    e.preventDefault();
 
-    if(success){
-      toast.success("tenent updated successfully")
-      setShowEdit(false)
-    }
-    else{
-      toast.error("failed to update ")
+    const success = await edit(editData.id, editData);
+
+    if (success) {
+      toast.success("tenent updated successfully");
+      setShowEdit(false);
+    } else {
+      toast.error("failed to update ");
     }
   }
 
+  const filterTenents = tenents.filter((item) => {
+    const matchSearch =
+      (item.name ?? "").toLowerCase().includes(search.toLowerCase()) ||
+      (item.email ?? "").toLowerCase().includes(search.toLowerCase()) ||
+      String(item.phone ?? "").includes(search);
 
-  const filterTenents = tenents.filter((item)=>{
-    return(
-      item.name.toLowerCase().includes(search.toLowerCase()) || 
-      item.email.toLowerCase().includes(search.toLowerCase()) ||
-      item.phone.includes(search)
-    )
-  })
+    const matchStatus = status === "All" || item.status === status;
+
+    return matchSearch && matchStatus;
+  });
+
+  const totalPages = Math.ceil(filterTenents.length / itemsPerPage);
+
+  const page = Math.min(currentpage, Math.max(1, totalPages));
+
+  const lastIndex = page * itemsPerPage;
+
+  const firstIndex = lastIndex - itemsPerPage;
+
+  const currentTenants = filterTenents.slice(firstIndex, lastIndex);
 
   return (
     <>
@@ -90,8 +107,25 @@ function Tenents() {
               <p>{tenents.length}</p>
             </div>
 
-            <div className="tenant-search">
-              <input type="text" placeholder="search tenants..." value={search} onChange={(edit)=>setSearch(e.target.value)} />
+            <div className="tenant-filters">
+              <div className="tenant-search">
+                <input
+                  type="text"
+                  placeholder="search tenants..."
+                  value={search}
+                  onChange={(e) =>{ setSearch(e.target.value); setCurrentPage(1)}}
+                 
+                />
+              </div>
+              <select
+                className="status-filter"
+                value={status}
+                onChange={(e) => {setStatus(e.target.value);setCurrentPage(1)}}
+              >
+                <option value="All"> All Status</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
             </div>
           </div>
 
@@ -111,14 +145,14 @@ function Tenents() {
               </thead>
 
               <tbody>
-                {tenents.length === 0 ? (
+                {filterTenents.length === 0 ? (
                   <tr>
                     <td colSpan={7} style={{ textAlign: "center" }}>
                       No tenents Found
                     </td>
                   </tr>
                 ) : (
-                  tenents.map((item) => {
+                  currentTenants.map((item) => {
                     return (
                       <tr key={item.id}>
                         <td>
@@ -168,120 +202,149 @@ function Tenents() {
             </Table>
           </div>
 
-          <div className="tenants-footer">showing {tenents.length} tenants</div>
+          <div className="tenants-footer">
+            <span>
+              Showing {filterTenents.length === 0 ? 0 : firstIndex + 1}
+              {" - "}
+              {Math.min(lastIndex, filterTenents.length)}
+              {" of "}
+              {filterTenents.length} tenants
+            </span>
+
+            <div className="pagination-buttons">
+              <button
+                disabled={page === 1}
+                onClick={() => setCurrentPage(page - 1)}
+              >
+                Previous
+              </button>
+
+              {Array.from({ length: totalPages }, (_, index) => (
+                <button
+                  key={index}
+                  className={page === index + 1 ? "active" : ""}
+                  onClick={() => setCurrentPage(index + 1)}
+                >
+                  {index + 1}
+                </button>
+              ))}
+
+              <button
+                disabled={page >= totalPages}
+                onClick={() => setCurrentPage(page + 1)}
+              >
+                Next
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
+      <Modal
+        show={showEdit}
+        onHide={handleClose}
+        centered
+        size="lg"
+        className="tenant-modal"
+      >
+        <Modal.Header closeButton>
+          <Modal.Title>Edit Tenant</Modal.Title>
+        </Modal.Header>
 
+        <Modal.Body>
+          <Form onSubmit={handleUpdate} className="tenant-form">
+            <Form.Group className="mb-3">
+              <Form.Label>Full Name</Form.Label>
+              <Form.Control
+                type="text"
+                name="name"
+                value={editData.name ?? ""}
+                onChange={handleChange}
+                required
+              />
+            </Form.Group>
 
-    <Modal
-  show={showEdit}
-  onHide={handleClose}
-  centered
-  size="lg"
-  className="tenant-modal"
->
-  <Modal.Header closeButton>
-    <Modal.Title>Edit Tenant</Modal.Title>
-  </Modal.Header>
+            <Form.Group className="mb-3">
+              <Form.Label>Email</Form.Label>
+              <Form.Control
+                type="email"
+                name="email"
+                value={editData.email ?? ""}
+                onChange={handleChange}
+              />
+            </Form.Group>
 
-  <Modal.Body>
-    
-    <Form onSubmit={handleUpdate} className="tenant-form">
+            <Form.Group className="mb-3">
+              <Form.Label>Phone Number</Form.Label>
+              <Form.Control
+                type="tel"
+                name="phone"
+                value={editData.phone ?? ""}
+                onChange={handleChange}
+                required
+              />
+            </Form.Group>
 
-      <Form.Group className="mb-3">
-        <Form.Label>Full Name</Form.Label>
-        <Form.Control
-          type="text"
-          name="name"
-          value={editData.name ?? ""}
-          onChange={handleChange}
-          required
-        />
-      </Form.Group>
+            <Form.Group className="mb-3">
+              <Form.Label>Room Number</Form.Label>
+              <Form.Control
+                type="text"
+                name="roomNumber"
+                value={editData.roomNumber ?? ""}
+                onChange={handleChange}
+              />
+            </Form.Group>
 
-      <Form.Group className="mb-3">
-        <Form.Label>Email</Form.Label>
-        <Form.Control
-          type="email"
-          name="email"
-          value={editData.email ?? ""}
-          onChange={handleChange}
-        />
-      </Form.Group>
+            <Form.Group className="mb-3">
+              <Form.Label>Joining Date</Form.Label>
+              <Form.Control
+                type="date"
+                name="joiningDate"
+                value={editData.joiningDate ?? ""}
+                onChange={handleChange}
+              />
+            </Form.Group>
 
-      <Form.Group className="mb-3">
-        <Form.Label>Phone Number</Form.Label>
-        <Form.Control
-          type="tel"
-          name="phone"
-          value={editData.phone ?? ""}
-          onChange={handleChange}
-          required
-        />
-      </Form.Group>
+            <Form.Group className="mb-3">
+              <Form.Label>Monthly Rent</Form.Label>
+              <Form.Control
+                type="number"
+                name="monthlyRent"
+                value={editData.monthlyRent ?? ""}
+                onChange={handleChange}
+                min="0"
+                required
+              />
+            </Form.Group>
 
-      <Form.Group className="mb-3">
-        <Form.Label>Room Number</Form.Label>
-        <Form.Control
-          type="text"
-          name="roomNumber"
-          value={editData.roomNumber ?? ""}
-          onChange={handleChange}
-        />
-      </Form.Group>
+            <Form.Group className="mb-3">
+              <Form.Label>Status</Form.Label>
+              <Form.Select
+                name="status"
+                value={editData.status ?? "Active"}
+                onChange={handleChange}
+              >
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </Form.Select>
+            </Form.Group>
 
-      <Form.Group className="mb-3">
-        <Form.Label>Joining Date</Form.Label>
-        <Form.Control
-          type="date"
-          name="joiningDate"
-          value={editData.joiningDate ?? ""}
-          onChange={handleChange}
-        />
-      </Form.Group>
+            <div className="form-buttons">
+              <Button
+                type="button"
+                className="cancel-btn"
+                onClick={handleClose}
+              >
+                Cancel
+              </Button>
 
-      <Form.Group className="mb-3">
-        <Form.Label>Monthly Rent</Form.Label>
-        <Form.Control
-          type="number"
-          name="monthlyRent"
-          value={editData.monthlyRent ?? ""}
-          onChange={handleChange}
-          min="0"
-          required
-        />
-      </Form.Group>
-
-      <Form.Group className="mb-3">
-        <Form.Label>Status</Form.Label>
-        <Form.Select
-          name="status"
-          value={editData.status ?? "Active"}
-          onChange={handleChange}
-        >
-          <option value="Active">Active</option>
-          <option value="Inactive">Inactive</option>
-        </Form.Select>
-      </Form.Group>
-
-      <div className="form-buttons">
-        <Button
-          type="button"
-          className="cancel-btn"
-          onClick={handleClose}
-        >
-          Cancel
-        </Button>
-
-        <Button type="submit" className="submit-btn">
-          Update Tenant
-        </Button>
-      </div>
-
-    </Form>
-  </Modal.Body>
-</Modal>
+              <Button type="submit" className="submit-btn">
+                Update Tenant
+              </Button>
+            </div>
+          </Form>
+        </Modal.Body>
+      </Modal>
     </>
   );
 }
