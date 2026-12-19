@@ -24,6 +24,9 @@ function Tenents() {
 
   const [currentpage, setCurrentPage] = useState(1);
 
+
+  
+
   const itemsPerPage = 5;
 
   function handleEdit(item) {
@@ -74,6 +77,31 @@ function Tenents() {
 
   const currentTenants = filterTenents.slice(firstIndex, lastIndex);
 
+  const [showDelete,setShowDelete] = useState(false)
+  const [selectedTenant,setselectedTenant] = useState(null)
+
+  function handleDelete(item){
+   
+    setselectedTenant(item)
+    setShowDelete(true)
+    
+  }
+
+  async function confirmDelete(){
+    if(!selectedTenant) return;
+
+    const success = await deleteData(selectedTenant.id);
+
+    if(success){
+      toast.success("Tenent deleted successfully")
+      setShowDelete(false);
+      setselectedTenant(null);
+
+    }
+    else{
+      toast.error("Failed to delete tenent")
+    }
+  }
   return (
     <>
       <div className="navbar">
@@ -188,7 +216,7 @@ function Tenents() {
 
                             <button
                               className="delete-btn"
-                              onClick={() => deleteData(item.id)}
+                              onClick={() => handleDelete(item)}
                             >
                               <FiTrash2 />
                             </button>
@@ -345,6 +373,49 @@ function Tenents() {
           </Form>
         </Modal.Body>
       </Modal>
+
+      {/* delete model */}
+      <Modal
+  show={showDelete}
+  onHide={() => setShowDelete(false)}
+  centered
+  className="delete-modal"
+>
+  <Modal.Body>
+    <div className="delete-modal-content">
+
+      <div className="delete-modal-icon">
+        <FiTrash2 />
+      </div>
+
+      <h3>Delete Tenant?</h3>
+
+      <p>
+        Are you sure you want to delete
+        <strong> {selectedTenant?.name}</strong>?
+      
+      </p>
+
+      <div className="delete-modal-actions">
+
+        <button
+          className="delete-cancel-btn"
+          onClick={() => setShowDelete(false)}
+        >
+          Cancel
+        </button>
+
+        <button
+          className="confirm-delete-btn"
+          onClick={confirmDelete}
+        >
+          Delete Tenant
+        </button>
+
+      </div>
+    </div>
+  </Modal.Body>
+</Modal>
     </>
   );
 }

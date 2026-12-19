@@ -50,8 +50,10 @@ export function Provide({ children }) {
     try {
       await axios.delete(`${API}/${id}`);
       getTenents();
+      return true;
     } catch (error) {
       console.log("delete time error");
+      return false;
     }
   }
 

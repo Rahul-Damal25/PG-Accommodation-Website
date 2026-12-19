@@ -414,3 +414,75 @@
     color: #9ca3af;
     cursor: not-allowed;
 }
+
+.delete-modal .modal-content {
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 15px 50px #00000020;
+}
+
+.delete-modal-content {
+    padding: 20px;
+    text-align: center;
+}
+
+.delete-modal-icon {
+    width: 70px;
+    height: 70px;
+    background: #fee2e2;
+    color: #dc2626;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 20px;
+}
+
+.delete-modal-content h3 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 12px;
+}
+
+.delete-modal-content p {
+    font-size: 15px;
+    color: #6b7280;
+    line-height: 1.7;
+}
+
+.delete-modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.delete-modal-actions button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.delete-cancel-btn {
+    background: white;
+    border: 1px solid #d1d5db;
+    color: #374151;
+}
+
+.delete-cancel-btn:hover {
+    background: #f3f4f6;
+}
+
+.confirm-delete-btn {
+    background: #dc2626;
+    border: none;
+    color: white;
+}
+
+.confirm-delete-btn:hover {
+    background: #b91c1c;
+}
