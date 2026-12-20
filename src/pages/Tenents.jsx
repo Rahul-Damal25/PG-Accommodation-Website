@@ -8,6 +8,7 @@ import { FiEdit, FiTrash2 } from "react-icons/fi";
 import { toast } from "react-toastify";
 import { Modal } from "react-bootstrap";
 import Button from "react-bootstrap/Button";
+import { FiEye } from "react-icons/fi";
 
 function Tenents() {
   const { tenents, deleteData, edit } = useContext(myContext);
@@ -23,9 +24,6 @@ function Tenents() {
   const [status, setStatus] = useState("All");
 
   const [currentpage, setCurrentPage] = useState(1);
-
-
-  
 
   const itemsPerPage = 5;
 
@@ -77,29 +75,33 @@ function Tenents() {
 
   const currentTenants = filterTenents.slice(firstIndex, lastIndex);
 
-  const [showDelete,setShowDelete] = useState(false)
-  const [selectedTenant,setselectedTenant] = useState(null)
+  const [showDelete, setShowDelete] = useState(false);
+  const [selectedTenant, setselectedTenant] = useState(null);
 
-  function handleDelete(item){
-   
-    setselectedTenant(item)
-    setShowDelete(true)
-    
+  const [showview, setShowView] = useState(false);
+  const [viewdata, setViewData] = useState(null);
+
+  function handleView(item) {
+    setViewData(item);
+    setShowView(true);
   }
 
-  async function confirmDelete(){
-    if(!selectedTenant) return;
+  function handleDelete(item) {
+    setselectedTenant(item);
+    setShowDelete(true);
+  }
+
+  async function confirmDelete() {
+    if (!selectedTenant) return;
 
     const success = await deleteData(selectedTenant.id);
 
-    if(success){
-      toast.success("Tenent deleted successfully")
+    if (success) {
+      toast.success("Tenent deleted successfully");
       setShowDelete(false);
       setselectedTenant(null);
-
-    }
-    else{
-      toast.error("Failed to delete tenent")
+    } else {
+      toast.error("Failed to delete tenent");
     }
   }
   return (
@@ -141,14 +143,19 @@ function Tenents() {
                   type="text"
                   placeholder="search tenants..."
                   value={search}
-                  onChange={(e) =>{ setSearch(e.target.value); setCurrentPage(1)}}
-                 
+                  onChange={(e) => {
+                    setSearch(e.target.value);
+                    setCurrentPage(1);
+                  }}
                 />
               </div>
               <select
                 className="status-filter"
                 value={status}
-                onChange={(e) => {setStatus(e.target.value);setCurrentPage(1)}}
+                onChange={(e) => {
+                  setStatus(e.target.value);
+                  setCurrentPage(1);
+                }}
               >
                 <option value="All"> All Status</option>
                 <option value="Active">Active</option>
@@ -207,6 +214,8 @@ function Tenents() {
                         </td>
                         <td>
                           <div className="tenant-actions">
+                           
+
                             <button
                               className="edit-btn"
                               onClick={() => handleEdit(item)}
@@ -219,6 +228,13 @@ function Tenents() {
                               onClick={() => handleDelete(item)}
                             >
                               <FiTrash2 />
+                            </button>
+                             <button
+                              className="view-btn"
+                              onClick={() => handleView(item)}
+                              title="View Tenant"
+                            >
+                              <FiEye />
                             </button>
                           </div>
                         </td>
@@ -376,45 +392,142 @@ function Tenents() {
 
       {/* delete model */}
       <Modal
-  show={showDelete}
-  onHide={() => setShowDelete(false)}
+        show={showDelete}
+        onHide={() => setShowDelete(false)}
+        centered
+        className="delete-modal"
+      >
+        <Modal.Body>
+          <div className="delete-modal-content">
+            <div className="delete-modal-icon">
+              <FiTrash2 />
+            </div>
+
+            <h3>Delete Tenant?</h3>
+
+            <p>
+              Are you sure you want to delete
+              <strong> {selectedTenant?.name}</strong>?
+            </p>
+
+            <div className="delete-modal-actions">
+              <button
+                className="delete-cancel-btn"
+                onClick={() => setShowDelete(false)}
+              >
+                Cancel
+              </button>
+
+              <button className="confirm-delete-btn" onClick={confirmDelete}>
+                Delete Tenant
+              </button>
+            </div>
+          </div>
+        </Modal.Body>
+      </Modal>
+
+      {/* view datails model */}
+
+      <Modal
+  show={showview}
+  onHide={() => setShowView(false)}
   centered
-  className="delete-modal"
+  size="lg"
+  className="view-modal"
 >
+  <Modal.Header closeButton>
+    <Modal.Title>Tenant Details</Modal.Title>
+  </Modal.Header>
+
   <Modal.Body>
-    <div className="delete-modal-content">
+    {viewdata && (
+      <>
+        <div className="view-profile">
+          <div className="view-avatar">
+            {viewdata.name?.charAt(0)}
+          </div>
 
-      <div className="delete-modal-icon">
-        <FiTrash2 />
-      </div>
+          <div>
+            <h3>{viewdata.name}</h3>
+            <p>Tenant ID: {viewdata.id}</p>
+            <span
+              className={`tenant-status ${viewdata.status?.toLowerCase()}`}
+            >
+              {viewdata.status}
+            </span>
+          </div>
+        </div>
 
-      <h3>Delete Tenant?</h3>
+        <h4 className="view-heading">
+          Personal Information
+        </h4>
 
-      <p>
-        Are you sure you want to delete
-        <strong> {selectedTenant?.name}</strong>?
-      
-      </p>
+        <div className="view-grid">
+          <div>
+            <label>Email</label>
+            <p>{viewdata.email || "N/A"}</p>
+          </div>
 
-      <div className="delete-modal-actions">
+          <div>
+            <label>Phone Number</label>
+            <p>{viewdata.phone || "N/A"}</p>
+          </div>
 
-        <button
-          className="delete-cancel-btn"
-          onClick={() => setShowDelete(false)}
-        >
-          Cancel
-        </button>
+          <div>
+            <label>Gender</label>
+            <p>{viewdata.gender || "N/A"}</p>
+          </div>
 
-        <button
-          className="confirm-delete-btn"
-          onClick={confirmDelete}
-        >
-          Delete Tenant
-        </button>
+          <div>
+            <label>Occupation</label>
+            <p>{viewdata.occupation || "N/A"}</p>
+          </div>
 
-      </div>
-    </div>
+          <div>
+            <label>Permanent Address</label>
+            <p>{viewdata.address || "N/A"}</p>
+          </div>
+
+          <div>
+            <label>Emergency Contact</label>
+            <p>{viewdata.emergencyContact || "N/A"}</p>
+          </div>
+        </div>
+
+        <h4 className="view-heading">
+          Accommodation & Payment Details
+        </h4>
+
+        <div className="view-grid">
+          <div>
+            <label>Room Number</label>
+            <p>{viewdata.roomNumber || "N/A"}</p>
+          </div>
+
+          <div>
+            <label>Joining Date</label>
+            <p>{viewdata.joiningDate || "N/A"}</p>
+          </div>
+
+          <div>
+            <label>Monthly Rent</label>
+            <p>₹{viewdata.monthlyRent ?? 0}</p>
+          </div>
+
+          <div>
+            <label>Security Deposit</label>
+            <p>₹{viewdata.securityDeposit ?? 0}</p>
+          </div>
+        </div>
+      </>
+    )}
   </Modal.Body>
+
+  <Modal.Footer>
+    <Button onClick={() => setShowView(false)}>
+      Close
+    </Button>
+  </Modal.Footer>
 </Modal>
     </>
   );

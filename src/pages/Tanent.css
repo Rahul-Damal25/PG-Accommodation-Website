@@ -486,3 +486,104 @@
 .confirm-delete-btn:hover {
     background: #b91c1c;
 }
+
+/* View Button */
+
+.tenant-actions .view-btn {
+    background: #ede9fe;
+    color: #7045e5;
+}
+
+.tenant-actions .view-btn:hover {
+    background: #7045e5;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* View Modal */
+
+.view-modal .modal-content {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.view-modal .modal-header {
+    background: #f0ebff;
+    padding: 20px 25px;
+}
+
+.view-modal .modal-body {
+    padding: 25px;
+}
+
+.view-profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 25px;
+}
+
+.view-avatar {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #ede9fe;
+    color: #7045e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.view-profile h3 {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.view-profile p {
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.view-heading {
+    font-size: 18px;
+    font-weight: 600;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 12px;
+    margin: 20px 0;
+}
+
+.view-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.view-grid label {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 5px;
+}
+
+.view-grid p {
+    font-size: 15px;
+    font-weight: 500;
+    color: #111827;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+.view-modal .modal-footer .btn {
+    background: #7045e5;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+}
+
+@media (max-width: 576px) {
+    .view-grid {
+        grid-template-columns: 1fr;
+    }
+}
