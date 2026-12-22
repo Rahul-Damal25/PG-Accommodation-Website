@@ -9,7 +9,10 @@ export function Provide({ children }) {
 
   const [tenents, setTenents] = useState([]);
 
+  const [payments, setPayments] = useState([]);
+
   const API = "https://6b1ea2447933f61bef1c2100.mockapi.io/PG-management";
+  const paymentAPI ="https://6b1ea2447933f61bef1c2100.mockapi.io/Payments";
 
   async function getTenents() {
     try {
@@ -57,6 +60,31 @@ export function Provide({ children }) {
     }
   }
 
+  async function getpayments() {
+    try {
+      const res = await axios.get(paymentAPI);
+      setPayments(res.data);
+    } catch (error) {
+      console.log("get payment error", error);
+    }
+  }
+
+  async function addPayment(newpayment) {
+    try {
+      await axios.post(paymentAPI, newpayment);
+      await getpayments();
+      return true;
+    } catch (error) {
+      console.log("add payment error", error);
+      return false;
+    }
+  }
+
+  useEffect(() => {
+    getTenents();
+    getpayments();
+  }, []);
+
   return (
     <>
       <myContext.Provider
@@ -70,6 +98,9 @@ export function Provide({ children }) {
           addTenents,
           deleteData,
           edit,
+          payments,
+          getTenents,
+          addPayment,
         }}
       >
         {children}

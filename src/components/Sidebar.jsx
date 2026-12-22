@@ -31,7 +31,7 @@ function Sidebar() {
 
           <NavLink to={"/tenents"}>Tenants</NavLink>
           <NavLink>Features</NavLink>
-          <NavLink> Payment</NavLink>
+          <NavLink to={'/payment'}> Payment</NavLink>
 
           <NavLink> Complaints</NavLink>
         </div>
