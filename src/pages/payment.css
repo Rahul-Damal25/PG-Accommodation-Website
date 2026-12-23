@@ -1,11 +1,18 @@
 .payment-container {
-  padding: 25px;
-  min-height: 100vh;
+  padding: 20px;
+ height: 100vh;
   background: #f5f6fa;
 }
 
+/* Payment Heading */
+
 .payment-heading {
-  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
 }
 
 .payment-heading h1 {
@@ -17,14 +24,106 @@
 .payment-heading p {
   color: #6b7280;
   font-size: 15px;
+  margin-bottom: 0;
 }
 
+/* Month Filter */
+
+.payment-month-filter {
+  padding: 12px 16px;
+  border: 1px solid #e2e4ed;
+  border-radius: 8px;
+  background: white;
+  color: #374151;
+  cursor: pointer;
+  outline: none;
+}
+
+.payment-month-filter:focus {
+  border-color: #7045e5;
+}
+
+/* Summary Cards */
+
+.payment-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid #e4e6ef;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  transition: 0.3s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-4px);
+}
+
+.summary-card p {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 7px;
+}
+
+.summary-card h2 {
+  font-size: 25px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.summary-icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+.collection-icon {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.pending-icon {
+  background: #fff2e6;
+  color: #ea8800;
+}
+
+.paid-icon {
+  background: #e8efff;
+  color: #2563eb;
+}
+
+.tenants-icon {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* Payment Table Container */
+
 .payment-list {
-  background: #ffffff;
+  background: white;
   border: 1px solid #e4e6ef;
   border-radius: 15px;
-  padding: 22px;
+  padding: 20px;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.rent-status-list {
+  margin-bottom: 25px;
 }
 
 .payment-header {
@@ -36,6 +135,14 @@
   font-weight: 600;
   color: #111827;
 }
+
+.payment-header p {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 0;
+}
+
+/* Payment Table */
 
 .payment-table-wrapper {
   overflow-x: auto;
@@ -68,13 +175,340 @@
   background: #faf8ff;
 }
 
+/* Tenant Profile */
+
+.rent-tenant-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rent-tenant-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ede9fe;
+  color: #7045e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* Amounts */
+
 .payment-table .paid-amount {
   color: #16a34a;
   font-weight: 600;
 }
 
+.payment-table .due-amount {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* Payment Status */
+
+.rent-status {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rent-status.paid {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.rent-status.pending {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.rent-status.partial {
+  background: #fff2e6;
+  color: #d97706;
+}
+
+/* Payment Method */
+
+.payment-method {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #ede9fe;
+  color: #7045e5;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Footer */
+
 .payment-footer {
   padding-top: 20px;
   color: #6b7280;
   font-size: 14px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1200px) {
+  .payment-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 576px) {
+  .payment-container {
+    padding: 15px;
+  }
+
+  .payment-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-list {
+    padding: 15px;
+  }
+
+  .payment-heading h1 {
+    font-size: 24px;
+  }
+
+  .payment-month-filter {
+    width: 100%;
+  }
+}
+
+/* Compact Payment Layout */
+
+.payment-container {
+  padding: 18px 20px;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.payment-heading {
+  margin-bottom: 18px;
+}
+
+.payment-heading h1 {
+  font-size: 25px;
+  margin-bottom: 5px;
+}
+
+.payment-heading p {
+  font-size: 13px;
+}
+
+/* Compact Summary Cards */
+
+.payment-summary {
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.summary-card {
+  padding: 15px;
+  gap: 12px;
+}
+
+.summary-card h2 {
+  font-size: 22px;
+}
+
+.summary-card p {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.summary-icon {
+  width: 42px;
+  height: 42px;
+  font-size: 22px;
+}
+
+/* Compact Tables */
+
+.payment-list {
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.rent-status-list {
+  margin-bottom: 18px;
+}
+
+.payment-header {
+  margin-bottom: 12px;
+}
+
+.payment-header h2 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.payment-header p {
+  font-size: 12px;
+}
+
+.payment-table thead th {
+  padding: 12px;
+  font-size: 12px;
+}
+
+.payment-table tbody td {
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.rent-tenant-avatar {
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+}
+
+.rent-status {
+  padding: 5px 12px;
+}
+
+.payment-footer {
+  padding-top: 12px;
+  font-size: 12px;
+}
+
+/* Individual Table Scrollbar */
+
+.payment-table-wrapper {
+  max-height: 250px;
+  overflow: auto;
+}
+
+.payment-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/* Custom Scrollbar */
+
+.dashboard-content::-webkit-scrollbar,
+.payment-table-wrapper::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.dashboard-content::-webkit-scrollbar-track,
+.payment-table-wrapper::-webkit-scrollbar-track {
+  background: #f1f1f5;
+}
+
+.dashboard-content::-webkit-scrollbar-thumb,
+.payment-table-wrapper::-webkit-scrollbar-thumb {
+  background: #c4b5fd;
+  border-radius: 10px;
+}
+
+.dashboard-content::-webkit-scrollbar-thumb:hover,
+.payment-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #7045e5;
+}
+
+.payment-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.payment-actions button {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.payment-actions .view-btn {
+  background: #ede9fe;
+  color: #7045e5;
+}
+
+.payment-actions .view-btn:hover {
+  background: #7045e5;
+  color: white;
+}
+
+.payment-view-modal .modal-content {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.payment-view-modal .modal-header {
+  background: #f0ebff;
+  padding: 16px 22px;
+}
+
+.payment-view-modal .modal-body {
+  padding: 20px;
+  max-height: 65vh;
+  overflow-y: auto;
+}
+
+.payment-view-amount {
+  background: #ecfdf5;
+  padding: 18px;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.payment-view-amount p {
+  color: #15803d;
+  margin-bottom: 5px;
+}
+
+.payment-view-amount h1 {
+  color: #16a34a;
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.payment-view-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.payment-view-grid label {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.payment-view-grid p {
+  color: #111827;
+  font-size: 15px;
+  font-weight: 500;
+  margin: 5px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.payment-view-modal .modal-footer .btn {
+  background: #7045e5;
+  border: none;
+  padding: 8px 25px;
+}
+
+@media (max-width: 576px) {
+  .payment-view-grid {
+    grid-template-columns: 1fr;
+  }
 }
